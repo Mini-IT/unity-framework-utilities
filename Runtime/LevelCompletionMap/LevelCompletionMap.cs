@@ -18,7 +18,12 @@ namespace MiniIT.Utils
 			return levelNumber > 0 && levelNumber <= _completedLevels.Length && _completedLevels[levelNumber - 1];
 		}
 
-		public bool AddCompleted(int levelNumber)
+		/// <summary>
+		/// Marks a level as completed if it's not completed yet.
+		/// </summary>
+		/// <param name="levelNumber">number of the level to mark</param>
+		/// <returns><c>false</c> if the level was already completed, <c>true</c> if it was the first completion</returns>
+		public bool TryComplete(int levelNumber)
 		{
 			if (IsCompleted(levelNumber))
 			{

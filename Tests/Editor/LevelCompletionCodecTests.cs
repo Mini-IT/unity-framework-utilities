@@ -42,7 +42,7 @@ namespace MiniIT.Framework.Utilities.Tests
 		public void RoundTripsMapWhenFirstCompletedLevelIsNotLevelOne()
 		{
 			var map = new LevelCompletionMap(_codec);
-			map.AddCompleted(42);
+			map.SetCompleted(42);
 
 			var restored = new LevelCompletionMap(_codec);
 			restored.Decode(map.Encode());
@@ -61,7 +61,7 @@ namespace MiniIT.Framework.Utilities.Tests
 			Assert.That(map.IsCompleted(2), Is.False);
 
 			map.SetCompleted(1, false);
-			map.AddCompleted(2);
+			map.SetCompleted(2);
 			Assert.That(map.Encode(), Is.EqualTo(new byte[] { 43 }));
 		}
 
